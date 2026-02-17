@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .btn { padding: 8px 16px; background: #007bff; color: white; border: none; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn:hover { background: #0056b3; }
+        .btn-danger { background: #dc3545; }
+        .btn-danger:hover { background: #c82333; }
+        input, textarea { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+        .task-item { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .completed { text-decoration: line-through; color: #888; }
+        .user-info { float: right; }
+    </style>
+</head>
+<body>
+    <h1>Task Manager</h1>
+    {% if user.is_authenticated %}
+    <div class="user-info">
+        Welcome, {{ user.username }} | <a href="{% url 'logout' %}">Logout</a>
+    </div>
+    <nav>
+        <a href="{% url 'task_list' %}">Home</a> | 
+        <a href="{% url 'task_create' %}">Add Task</a>
+    </nav>
+    {% else %}
+    <nav>
+        <a href="{% url 'login' %}">Login</a> | 
+        <a href="{% url 'register' %}">Register</a>
+    </nav>
+    {% endif %}
+    <hr>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

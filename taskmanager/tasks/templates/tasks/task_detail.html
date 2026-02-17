@@ -1,0 +1,16 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<h2 class="{% if task.completed %}completed{% endif %}">{{ task.title }}</h2>
+
+<p><strong>Description:</strong></p>
+<p>{{ task.description|default:"No description" }}</p>
+
+<p><strong>Status:</strong> {% if task.completed %}Completed{% else %}Pending{% endif %}</p>
+<p><strong>Created:</strong> {{ task.created_at|date:"M d, Y H:i" }}</p>
+<p><strong>Updated:</strong> {{ task.updated_at|date:"M d, Y H:i" }}</p>
+
+<a href="{% url 'task_update' task.pk %}" class="btn">Edit</a>
+<a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'task_list' %}">Back to List</a>
+{% endblock %}
